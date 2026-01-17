@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sign Up | Vetri Digital College</title>
+  <link rel="stylesheet" href="css/signup.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <div class="menu-icon">☰</div>
+    <a href="index.html"><img src="images/logo icon.png" class="logo" alt="Vetri Digital College"></a>
+  </div>
+
+  <div class="nav-center">
+    <input type="text" placeholder="What do want to learn?" />
+    <span class="search-icon">🔍</span>
+  </div>
+
+  <div class="nav-right">
+    <a href="login.html" class="login-btn">Login</a>
+    <a href="signup.html" class="signup-btn">SignUp</a>
+  </div>
+</header>
+
+<!-- PAGE TITLE STRIP -->
+<section class="page-title">
+  <h2>Registration form</h2>
+</section>
+
+<!-- SIGNUP SECTION -->
+<section class="signup-wrapper">
+  <div class="signup-card">
+
+    <div class="signup-image">
+  <div class="image-frame">
+    <img src="images/5dbf8310812464c7b491f9db41dac63e9be8a687.png" alt="Sign Up Image">
+  </div>
+</div>
+
+    <!-- RIGHT FORM -->
+    <div class="signup-form">
+      <h2>Sign Up</h2>
+
+      <form id="signupForm">
+        <div class="input-box">
+          <span>👤</span>
+          <input type="text"  id="signupName" placeholder="Name" required>
+        </div>
+
+        <div class="input-box">
+          <span>✉️</span>
+          <input type="email"   placeholder="Email" required>
+        </div>
+
+        <div class="input-box">
+          <span>🔒</span>
+          <input type="password" id="signupPassword" placeholder="Password" required>
+        </div>
+
+        <div class="input-box">
+          <span>🔒</span>
+          <input type="password" placeholder="Confirm Password" required>
+        </div>
+
+        <button onclick="createAccount()" type="button" class="create-btn">
+          Create an account
+        </button>
+
+        <button type="button" class="google-btn">
+          Sign up with Google
+        </button>
+
+        <!-- SUCCESS MESSAGE -->
+        <p class="success-msg" id="signup-msg">
+          Account created successfully. Please login.
+        </p>
+      </form>
+    </div>
+
+  </div>
+</section>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+<script src="js/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Analytics Course</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== SAME CSS – NOT TOUCHED ===== */
+*{
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body{ margin:0; background:#fff; }
+
+/* NAVBAR */
+.navbar{
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  border-bottom:1px solid #eaeaea;
+}
+.nav-left{ display:flex; align-items:center; gap:16px; }
+.menu{ font-size:22px; cursor:pointer; }
+.logo img{ height:42px; }
+.search{
+  width:380px;
+  padding:10px 16px;
+  border-radius:20px;
+  border:1px solid #ddd;
+  outline:none;
+}
+.nav-right button{
+  padding:8px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+.login{ border:1px solid #2ecc71; background:#fff; color:#2ecc71; }
+.signup{ border:none; background:#2ecc71; color:#fff; }
+
+/* LAYOUT */
+.container{ display:flex; height:calc(100vh - 70px); }
+
+/* SIDEBAR */
+.sidebar{
+  width:320px;
+  border-right:1px solid #eaeaea;
+  padding:20px;
+  overflow-y:auto;
+}
+.course-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.course-header button{
+  padding:6px 12px;
+  border-radius:6px;
+  border:1px solid #aaa;
+  background:#fff;
+}
+.progress-text{ font-size:13px; color:#2ecc71; margin:6px 0; }
+.progress-bar{
+  width:100%;
+  height:6px;
+  background:#e5e5e5;
+  border-radius:5px;
+}
+.progress{ height:100%; background:#2ecc71; border-radius:5px; }
+
+/* DAYS */
+.day{
+  padding:14px 0;
+  border-bottom:1px solid #eee;
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.day-content{
+  display:none;
+  font-size:13px;
+  color:#666;
+  padding:8px 0 12px 0;
+}
+.show-more{ padding:14px 0; cursor:pointer; font-size:14px; }
+
+/* MAIN */
+.main{ flex:1; display:flex; flex-direction:column; }
+
+/* TITLE BAR */
+.title-bar{
+  background:#8fe5d2;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.title-bar span{ font-weight:600; }
+
+/* VIDEO */
+.video{ flex:1; }
+.video iframe{ width:100%; height:100%; border:none; }
+
+/* CONTROLS */
+.controls{
+  background:#8fe5d2;
+  padding:10px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.controls button{
+  padding:6px 16px;
+  border-radius:6px;
+  border:1px solid #2ecc71;
+  background:#fff;
+}
+.controls .next{ background:#2ecc71; color:#fff; }
+
+/* TOOLS */
+.tools{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  padding:30px;
+}
+.tool{ text-align:center; cursor:pointer; }
+.tool img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:2px solid #2ecc71;
+  padding:8px;
+  object-fit: contain;
+}
+.tool span{
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 10px;
+  border-radius:12px;
+  border:1px solid #2ecc71;
+  min-width: 100px;
+}
+.tool.active span{ background:#2ecc71; color:#fff; }
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+  <div class="nav-left">
+    <div class="menu">☰</div>
+    <div class="logo">
+      <a href="index.html"><img src="images/logo icon.png" alt="Vetri Digital College"></a>
+    </div>
+    <input class="search" placeholder="What do want to learn?">
+  </div>
+  <div class="nav-right">
+    <button class="login">Login</button>
+    <button class="signup">SignUp</button>
+  </div>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+  <div class="course-header">
+    <b id="courseTitle">SQL</b>
+    <span id="courseDays">90 days</span>
+    <button>Take a test</button>
+  </div>
+
+  <div class="progress-text" id="progressText">15%</div>
+  <div class="progress-bar">
+    <div class="progress" id="progressBar" style="width:15%"></div>
+  </div>
+
+  <div id="days"></div>
+  <div class="show-more" onclick="showMore()">Show me another training days ⌄</div>
+</div>
+
+<div class="main">
+  <div class="title-bar">
+    <span>Complete Data Analytics Course</span>
+    ✕
+  </div>
+
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/HXV3zeQKqGY"></iframe>
+  </div>
+
+  <div class="controls">
+    <button>‹ Previous</button>
+    <button class="next">Next ›</button>
+  </div>
+
+  <div class="tools">
+
+    <div class="tool active" onclick="loadCourse('SQL',15,1,5,6,10)">
+      <img src="https://cdn-icons-png.flaticon.com/512/4299/4299958.png">
+      <span>SQL</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('SAS',10,11,15,16,20)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/SAS_logo_badge.png">
+      <span>SAS</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Tableau',5,21,25,26,30)">
+      <img src="https://cdn-icons-png.flaticon.com/512/873/873138.png">
+      <span>Tableau</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Power BI',20,31,35,36,40)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/New_Power_BI_Logo.svg">
+      <span>Power BI</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Google Analytics',8,41,45,46,50)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/7/70/Google_Analytics_Logo.svg">
+      <span>Google Analytics</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Projects',0,51,55,56,60)">
+      <img src="https://cdn-icons-png.flaticon.com/512/1087/1087815.png">
+      <span>Projects</span>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+let start=1,end=5,moreStart=6,moreEnd=10;
+
+function render(){
+  const daysContainer = document.getElementById('days');
+  daysContainer.innerHTML="";
+  for(let i=start;i<=end;i++){
+    daysContainer.innerHTML += `
+      <div class="day" onclick="this.nextElementSibling.style.display = 
+      this.nextElementSibling.style.display==='block'?'none':'block'">
+        Day ${i < 10 ? '0'+i : i} <span>⌄</span>
+      </div>
+
+      <div class="day-content">
+        <iframe width="100%" height="180" 
+          src="https://www.youtube.com/embed/HXV3zeQKqGY" 
+          frameborder="0" allowfullscreen>
+        </iframe>
+      </div>
+    `;
+  }
+}
+
+function showMore(){
+  start=moreStart;
+  end=moreEnd;
+  render();
+}
+
+function loadCourse(name,progress,s,e,ms,me){
+  document.querySelectorAll(".tool").forEach(t=>t.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+
+  document.getElementById('courseTitle').innerText=name;
+  document.getElementById('progressText').innerText=progress+"%";
+  document.getElementById('progressBar').style.width=progress+"%";
+
+  start=s; end=e; moreStart=ms; moreEnd=me;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Purchases | Vetri Digital College</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: #ffffff;
+    }
+
+    /* HERO SECTION */
+    .purchase-hero {
+      background: #8fe6d6; /* exact light mint green */
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .purchase-hero h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: #000;
+    }
+  
+/* TABS */
+.tabs {
+  display: flex;
+  gap: 40px;
+  padding: 30px 60px 10px;
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid #ddd;
+}
+
+.tabs span {
+  cursor: pointer;
+  padding-bottom: 6px;
+}
+
+.tabs .active {
+  color: #2fb600;
+  border-bottom: 3px solid #2fb600;
+}
+
+/* COURSE GRID */
+.course-wrapper {
+  padding: 40px 60px;
+}
+
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+/* CARD */
+.course-card {
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* IMAGE */
+.course-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+/* CONTENT */
+.course-content {
+  background: #dff2d8;
+  padding: 18px;
+}
+
+.course-content h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.course-content p {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+/* BUTTON */
+.course-content button {
+  width: 100%;
+  border: none;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
+  background: #2fb600;
+  color: #fff;
+  cursor: pointer;
+}
+
+.course-content button:hover {
+  background: #249400;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .course-grid {
+    grid-template-columns: 1fr;
+  }
+}
+    
+.footer {
+  background: #cfeec6;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  width: 65px;
+}
+
+.footer-logo p {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Columns */
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.footer-column a {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Address */
+.footer-address p {
+  font-size: 14px;
+  color: black;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Icon blend */
+.icon {
+  color: #4caf50;        /* soft green */
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(0,0,0,0.2);
+  font-size: 13px;
+}
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="purchase-hero">
+    <h1>My Purchase</h1>
+  </section>
+
+  <!-- TABS -->
+<div class="tabs">
+  <span class="active">Courses</span>
+  <span>Achievements</span>
+</div>
+
+<!-- COURSES -->
+<div class="course-wrapper">
+  <div class="course-grid">
+
+    <!-- UI UX -->
+    <div class="course-card">
+      <img src="images/005b81ec02b85658964ee3b7e53371b010a36749.png" alt="UI UX">
+      <div class="course-content">
+        <h3>UI/UX Design</h3>
+        <p>
+          Master the art of crafting user-friendly digital experiences UI/UX Design course.
+          Learn key skills like user research, wireframing, prototyping, and visual design
+          using tools like Figma and Adobe XD.
+        </p>
+        <a href="uiux-course.html">
+        <button>Start Learning</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- PYTHON -->
+    <div class="course-card">
+      <img src="images/7af31f1955141f32576597a6b07980314c8f5e50.png" alt="Python">
+      <div class="course-content">
+        <h3>Python Full Stack</h3>
+        <p>
+          This course covers everything from basics to advanced topics, including data
+          structures, object-oriented programming, and web development.
+        </p>
+        <a href="python-fullstack.html">
+        <button>Start Learning</button>
+        </a>
+      </div>
+    </div>
+
+    <!-- DATA ANALYTICS -->
+    <div class="course-card">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" alt="Data Analytics">
+      <div class="course-content">
+        <h3>Data Analytics</h3>
+        <p>
+          Master data analysis with hands-on experience in cleaning, visualizing, and
+          interpreting data using Excel, Python, Tableau, and SQL.
+        </p>
+        <a href="data-analytics.html">
+        <button>Start Learning</button>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</div>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+</body>
+</html>

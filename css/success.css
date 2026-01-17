@@ -1,0 +1,54 @@
+body {
+  background: #f4f6f8;
+  font-family: Arial, sans-serif;
+}
+
+.success-container {
+  width: 500px;
+  margin: 80px auto;
+  background: #fff;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.checkmark-circle {
+  width: 100px;
+  margin: 0 auto 20px;
+}
+
+svg {
+  width: 100px;
+  height: 100px;
+}
+
+circle {
+  stroke: #4caf50;
+  stroke-width: 4;
+  stroke-dasharray: 157;
+  stroke-dashoffset: 157;
+  animation: circle 0.6s ease-out forwards;
+}
+
+path {
+  stroke: #4caf50;
+  stroke-width: 4;
+  stroke-dasharray: 48;
+  stroke-dashoffset: 48;
+  animation: check 0.3s ease-out forwards 0.6s;
+}
+
+@keyframes circle {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes check {
+  to { stroke-dashoffset: 0; }
+}
+
+.details {
+  background: #dff4df;
+  padding: 15px;
+  border-radius: 8px;
+  margin-top: 20px;
+}

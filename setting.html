@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <title>Settings|Vetri Digital College</title>
+    <style>
+    body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        /* Navbar Container */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            height: 80px;
+        }
+
+        /* Left Section: Menu and Logo */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hamburger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        .logo img {
+            height: 65px; /* Adjust based on actual image scale */
+            display: block;
+        }
+
+        /* Center Section: Search Bar */
+        .nav-center {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-right: 45px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #666;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+
+        /* Right Section: Auth Buttons */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-login {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 10px 25px;
+            border: 1.5px solid transparent;
+            /* Stylized brackets effect seen in the image */
+            position: relative;
+        }
+
+        .btn-login::before, .btn-login::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 100%;
+            border-color: #28a745;
+            border-style: solid;
+            top: 0;
+            opacity: 0.4;
+        }
+
+        .btn-login::before {
+            left: 0;
+            border-width: 1px 0 1px 1px;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .btn-login::after {
+            right: 0;
+            border-width: 1px 1px 1px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .btn-signup {
+            background-color: #21b014;
+            color: white;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 18px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-signup:hover {
+            background-color: #1a8e10;
+        }
+
+/* HERO SECTION */
+    .settings-hero {
+      background: #8fe6d6; /* exact light mint green */
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .settings-hero h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 600;
+      color: #000;
+    }
+    
+   :root {
+            --brand-green: #21b014;
+            --text-main: #000000;
+            --border-color: #cccccc;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 40px;
+            background-color: #ffffff;
+            color: var(--text-main);
+        }
+
+        .settings-container {
+            max-width: 800px;
+        }
+
+        /* Tabs Navigation */
+        .tabs {
+            display: flex;
+            gap: 40px;
+            border-bottom: 1px solid #e0e0e0;
+            margin-bottom: 30px;
+        }
+
+        .tab {
+            padding-bottom: 8px;
+            font-size: 19px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-main);
+            border-bottom: 3px solid transparent;
+            transition: 0.2s;
+        }
+
+        .tab.active {
+            color: var(--brand-green);
+            border-bottom: 3px solid var(--brand-green);
+        }
+
+        /* Content Sections Visibility */
+        .content-section {
+            display: none; /* Hidden by default */
+        }
+
+        .content-section.active {
+            display: block; /* Shown when active */
+        }
+
+        /* Common Typography & Form Styles */
+        .section-title { font-size: 18px; font-weight: 700; margin: 0 0 12px 0; }
+        .sub-text { font-size: 15px; margin-bottom: 25px; }
+        .label-heading { font-size: 18px; font-weight: 600; margin: 0 0 8px 0; }
+        .span-link { color: var(--brand-green); cursor: pointer; }
+        
+        .input-group { margin-bottom: 22px; max-width: 420px; }
+        .input-label { display: block; font-size: 15px; font-weight: 600; margin-bottom: 10px; }
+        
+        .field-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .field-wrapper i.prefix-icon {
+            position: absolute;
+            left: 12px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .field-wrapper input {
+            width: 100%;
+            padding: 10px 15px 10px 38px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .toggle-btn {
+            position: absolute;
+            right: 12px;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .btn-submit {
+            background-color: var(--brand-green);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+      .footer {
+  background: #cfeec6;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  width: 65px;
+}
+
+.footer-logo p {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Columns */
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.footer-column a {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Address */
+.footer-address p {
+  font-size: 14px;
+  color: black;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Icon blend */
+.icon {
+  color: #4caf50;        /* soft green */
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(0,0,0,0.2);
+  font-size: 13px;
+}
+       
+    </style>
+</head>
+<body>
+   <nav class="navbar">
+        <div class="nav-left">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo">
+              <a href="index.html"><img src="images/logo icon.png"  alt="Vetri Digital College"></a>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" placeholder="What do want to learn?">
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="signup.html" class="btn-signup">SignUp</a>
+        </div>
+    </nav>
+
+ <!-- HERO -->
+  <section class="settings-hero">
+    <h1>Settings</h1>
+  </section>
+
+ <div class="settings-container">
+    <div class="tabs">
+        <div class="tab active" onclick="switchTab('email-section', this)">Emails</div>
+        <div class="tab" onclick="switchTab('password-section', this)">Password</div>
+    </div>
+
+    <div id="email-section" class="content-section active">
+        <p class="label-heading">Email address</p>
+        <p class="sub-text" style="margin-bottom: 5px;">YourEmailId@gmail.com</p>
+        <p class="sub-text">Your email address has not been verified. <span class="span-link">Send verification email</span></p>
+
+        <h2 class="section-title">Change the email address for your Vetri Digital College account</h2>
+
+        <div class="input-group">
+            <label class="input-label">Enter a new email address</label>
+            <div class="field-wrapper">
+                <i class="fa-regular fa-envelope prefix-icon"></i>
+                <input type="email" placeholder="YourNewEmail@gmail.com">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Confirm your password</label>
+            <div class="field-wrapper">
+                <i class="fa-solid fa-lock prefix-icon"></i>
+                <input type="password" id="email-confirm-pass" placeholder="Confirm password">
+                <i class="fa-regular fa-eye-slash toggle-btn" onclick="togglePass('email-confirm-pass', this)"></i>
+            </div>
+        </div>
+
+        <button class="btn-submit">Change my email address</button>
+    </div>
+
+    <div id="password-section" class="content-section">
+        <h2 class="section-title">Password</h2>
+        <p class="sub-text">We recommend using a strong password that you don't use elsewhere.</p>
+
+        <div class="input-group">
+            <label class="input-label">Current password</label>
+            <div class="field-wrapper">
+                <i class="fa-solid fa-lock prefix-icon"></i>
+                <input type="password" id="curr-pass" placeholder="old password">
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Enter a new password (min. 6 characters)</label>
+            <div class="field-wrapper">
+                <i class="fa-solid fa-lock prefix-icon"></i>
+                <input type="password" id="new-pass" placeholder="New password">
+                <i class="fa-regular fa-eye-slash toggle-btn" onclick="togglePass('new-pass', this)"></i>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label class="input-label">Confirm your new password</label>
+            <div class="field-wrapper">
+                <i class="fa-solid fa-lock prefix-icon"></i>
+                <input type="password" id="conf-new-pass" placeholder="New password">
+                <i class="fa-regular fa-eye-slash toggle-btn" onclick="togglePass('conf-new-pass', this)"></i>
+            </div>
+        </div>
+
+        <button class="btn-submit">Change my Password</button>
+    </div>
+</div>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+
+<script>
+    // Function to switch between Email and Password sections
+    function switchTab(sectionId, tabElement) {
+        // 1. Remove active class from all sections and tabs
+        document.querySelectorAll('.content-section').forEach(sec => sec.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+
+        // 2. Add active class to clicked tab and corresponding section
+        document.getElementById(sectionId).classList.add('active');
+        tabElement.classList.add('active');
+    }
+
+    // Function for password visibility toggle
+    function togglePass(inputId, icon) {
+        const input = document.getElementById(inputId);
+        if (input.type === "password") {
+            input.type = "text";
+            icon.classList.replace('fa-eye-slash', 'fa-eye');
+        } else {
+            input.type = "password";
+            icon.classList.replace('fa-eye', 'fa-eye-slash');
+        }
+    }
+</script>
+</body>
+</html>

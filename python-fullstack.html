@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Python Full Stack Course</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ===== SAME CSS – NOT TOUCHED ===== */
+*{
+  box-sizing:border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+body{ margin:0; background:#fff; }
+
+/* NAVBAR */
+.navbar{
+  height:70px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 24px;
+  border-bottom:1px solid #eaeaea;
+}
+.nav-left{ display:flex; align-items:center; gap:16px; }
+.menu{ font-size:22px; cursor:pointer; }
+.logo img{ height:42px; }
+.search{
+  width:380px;
+  padding:10px 16px;
+  border-radius:20px;
+  border:1px solid #ddd;
+  outline:none;
+}
+.nav-right button{
+  padding:8px 18px;
+  border-radius:20px;
+  cursor:pointer;
+}
+.login{ border:1px solid #2ecc71; background:#fff; color:#2ecc71; }
+.signup{ border:none; background:#2ecc71; color:#fff; }
+
+/* LAYOUT */
+.container{ display:flex; height:calc(100vh - 70px); }
+
+/* SIDEBAR */
+.sidebar{
+  width:320px;
+  border-right:1px solid #eaeaea;
+  padding:20px;
+  overflow-y:auto;
+}
+.course-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:10px;
+}
+.course-header button{
+  padding:6px 12px;
+  border-radius:6px;
+  border:1px solid #aaa;
+  background:#fff;
+}
+.progress-text{ font-size:13px; color:#2ecc71; margin:6px 0; }
+.progress-bar{
+  width:100%;
+  height:6px;
+  background:#e5e5e5;
+  border-radius:5px;
+}
+.progress{ height:100%; background:#2ecc71; border-radius:5px; }
+
+/* DAYS */
+.day{
+  padding:14px 0;
+  border-bottom:1px solid #eee;
+  display:flex;
+  justify-content:space-between;
+  cursor:pointer;
+}
+.day-content{
+  display:none;
+  font-size:13px;
+  color:#666;
+  padding:8px 0 12px 0;
+}
+.show-more{ padding:14px 0; cursor:pointer; font-size:14px; }
+
+/* MAIN */
+.main{ flex:1; display:flex; flex-direction:column; }
+
+/* TITLE BAR */
+.title-bar{
+  background:#8fe5d2;
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.title-bar span{ font-weight:600; }
+
+/* VIDEO */
+.video{ flex:1; }
+.video iframe{ width:100%; height:100%; border:none; }
+
+/* CONTROLS */
+.controls{
+  background:#8fe5d2;
+  padding:10px;
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+.controls button{
+  padding:6px 16px;
+  border-radius:6px;
+  border:1px solid #2ecc71;
+  background:#fff;
+}
+.controls .next{ background:#2ecc71; color:#fff; }
+
+/* TOOLS */
+.tools{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
+  padding:30px;
+}
+.tool{ text-align:center; cursor:pointer; }
+.tool img{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  border:2px solid #2ecc71;
+  padding:8px;
+}
+.tool span{
+  display:inline-block;
+  margin-top:8px;
+  padding:4px 10px;
+  border-radius:12px;
+  border:1px solid #2ecc71;
+}
+.tool.active span{ background:#2ecc71; color:#fff; }
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <div class="nav-left">
+    <div class="menu">☰</div>
+    <div class="logo">
+      <a href="index.html"><img src="images/logo icon.png" alt="Vetri Digital College"></a>
+    </div>
+    <input class="search" placeholder="What do want to learn?">
+  </div>
+  <div class="nav-right">
+    <button class="login">Login</button>
+    <button class="signup">SignUp</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+  <div class="course-header">
+    <b id="courseTitle">Python Full Stack</b>
+    <span id="courseDays">90 days</span>
+    <button>Take a test</button>
+  </div>
+
+  <div class="progress-text" id="progressText">0%</div>
+  <div class="progress-bar">
+    <div class="progress" id="progressBar" style="width:0%"></div>
+  </div>
+
+  <div id="days"></div>
+  <div class="show-more" onclick="showMore()">Show me another training days ⌄</div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="title-bar">
+    <span>Complete Python Full Stack Development</span>
+    ✕
+  </div>
+
+  <div class="video">
+    <iframe src="https://www.youtube.com/embed/c9Wg6Cb_YlU"></iframe>
+  </div>
+
+  <div class="controls">
+    <button>‹ Previous</button>
+    <button class="next">Next ›</button>
+  </div>
+
+  <!-- TOOLS GRID -->
+  <div class="tools">
+
+    <div class="tool active" onclick="loadCourse('Django',1,1,15,16,20)">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968705.png">
+      <span>Django</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('VS Code',0,21,30,31,35)">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/9/9a/Visual_Studio_Code_1.35_icon.svg">
+      <span>Visual Studio Code</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('GitHub',0,36,45,46,50)">
+      <img src="https://cdn-icons-png.flaticon.com/512/733/733553.png">
+      <span>GitHub</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('MySQL',0,51,60,61,65)">
+      <img src="https://cdn-icons-png.flaticon.com/512/919/919836.png">
+      <span>MySQL</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Angular',0,66,75,76,80)">
+      <img src="https://cdn-icons-png.flaticon.com/512/226/226269.png">
+      <span>Angular</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Bootstrap',0,81,85,86,88)">
+      <img src="https://cdn-icons-png.flaticon.com/512/5968/5968672.png">
+      <span>Bootstrap</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('React',0,89,93,94,96)">
+      <img src="https://cdn-icons-png.flaticon.com/512/1126/1126012.png">
+      <span>React</span>
+    </div>
+
+    <div class="tool" onclick="loadCourse('Projects',0,97,100,101,105)">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png">
+      <span>Projects</span>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+let start=1,end=15,moreStart=16,moreEnd=20;
+
+function render(){
+  days.innerHTML="";
+  for(let i=start;i<=end;i++){
+    days.innerHTML += `
+      <div class="day" onclick="this.nextElementSibling.style.display =
+      this.nextElementSibling.style.display==='block'?'none':'block'">
+        Day ${i} <span>⌄</span>
+      </div>
+
+      <div class="day-content">
+        <iframe width="100%" height="180"
+          src="https://www.youtube.com/embed/c9Wg6Cb_YlU"
+          frameborder="0" allowfullscreen>
+        </iframe>
+      </div>
+    `;
+  }
+}
+
+function showMore(){
+  start=moreStart;
+  end=moreEnd;
+  render();
+}
+
+function loadCourse(name,progress,s,e,ms,me){
+  document.querySelectorAll(".tool").forEach(t=>t.classList.remove("active"));
+  event.currentTarget.classList.add("active");
+
+  courseTitle.innerText=name;
+  progressText.innerText=progress+"%";
+  progressBar.style.width=progress+"%";
+
+  start=s; end=e; moreStart=ms; moreEnd=me;
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>

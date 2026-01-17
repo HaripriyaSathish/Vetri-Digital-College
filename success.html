@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Payment Success | Vetri Digital College</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: #ffffff;
+}
+/* ===== NAVBAR ===== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 78px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 40px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.menu {
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.logo {
+    height: 75px; /* exact logo size */
+    margin: 50px;
+}
+
+.search-box {
+    margin: 0 auto;
+    width: 420px;
+    height: 42px;
+    background: #f4f4f4;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 18px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+.search-icon {
+    font-size: 16px;
+    color: #555;
+}
+
+.nav-right {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+}
+
+.login-btn {
+    padding: 8px 26px;
+    border: 2px solid #2ecc71;
+    border-radius: 25px;
+    color: #2ecc71;
+    font-weight: 600;
+    text-decoration: none;
+    background: transparent;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.login-btn:hover {
+    background: #2ecc71;
+    color: #ffffff;
+}
+
+
+.signup {
+    background: #2ecc71;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-right: 70px;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 80px auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+/* LEFT SIDE */
+.left {
+  text-align: center;
+}
+
+/* ===== GOOGLE PAY STYLE TICK ===== */
+.tick-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 30px;
+}
+
+.tick-circle {
+  width: 100px;
+  height: 100px;
+  background: #6bcf8e;
+  border-radius: 50%;
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: pop 0.5s ease forwards;
+}
+
+.tick-mark {
+  width: 26px;
+  height: 46px;
+  border-right: 5px solid #fff;
+  border-bottom: 5px solid #fff;
+  transform: rotate(45deg) scale(0);
+  animation: draw 0.4s ease 0.4s forwards;
+}
+
+/* PARTICLES */
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #6bcf8e;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.p1 { top: 0; left: 50%; }
+.p2 { right: 0; top: 50%; }
+.p3 { bottom: 0; left: 50%; }
+.p4 { left: 0; top: 50%; }
+
+/* ANIMATIONS */
+@keyframes pop {
+  0% { transform: scale(0); }
+  80% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+@keyframes draw {
+  to { transform: rotate(45deg) scale(1); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg) translate(60px); }
+  to { transform: rotate(360deg) translate(60px); }
+}
+
+/* TEXT */
+.success-title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.success-text {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.order-info {
+  text-align: left;
+  display: inline-block;
+  font-size: 15px;
+}
+
+.order-info p {
+  margin: 6px 0;
+}
+
+/* RIGHT SIDE */
+.right {
+  background: #ccf0c2;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.right h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+.right p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+.footer {
+  background: #cfeec6;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  width: 65px;
+}
+
+.footer-logo p {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Columns */
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.footer-column a {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Address */
+.footer-address p {
+  font-size: 14px;
+  color: black;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Icon blend */
+.icon {
+  color: #4caf50;        /* soft green */
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(0,0,0,0.2);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .order-info {
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+    <div class="nav-left">
+        <span class="menu">&#9776;</span>
+        <a href="index.html"><img src="images/logo icon.png" class="logo" alt="Vetri Digital College"></a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="What do want to learn?"/>
+
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="nav-right"  id="user-area">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup">SignUp</a>
+    </div>
+</header>
+<div class="container">
+
+  <!-- LEFT -->
+  <div class="left">
+
+    <!-- GOOGLE PAY STYLE TICK -->
+    <div class="tick-wrapper">
+      <span class="particle p1"></span>
+      <span class="particle p2"></span>
+      <span class="particle p3"></span>
+      <span class="particle p4"></span>
+
+      <div class="tick-circle">
+        <div class="tick-mark"></div>
+      </div>
+    </div>
+
+    <div class="success-title">
+      Congratulations! Your Purchase Is Complete
+    </div>
+
+    <div class="success-text">
+      We will send you a confirmation email as soon as your order gets confirmed
+    </div>
+
+    <div class="order-info">
+      <p><strong>Order Date:</strong> January 22, 2025</p>
+      <p><strong>Order Number:</strong> #1459</p>
+      <p><strong>Payment Method:</strong> UPI ID</p>
+    </div>
+
+  </div>
+
+  <!-- RIGHT -->
+  <div class="right">
+    <h3>Orders details</h3>
+    <p><strong>Python Full Stack Course</strong></p>
+    <p>Total: <strong>₹450.00</strong></p>
+    <p>Order ID: <strong>1459</strong></p>
+    <p>Order Status: <strong>Confirmed</strong></p>
+  </div>
+
+</div>
+
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+</body>
+</html>

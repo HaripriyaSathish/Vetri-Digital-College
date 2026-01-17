@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vetri Digital College</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<header class="navbar">
+    <div class="nav-left">
+         <div class="left-nav">
+    <span class="hamburger" id="menuBtn">&#9776;</span>
+   
+    
+  </div>
+  <!-- SIDEBAR -->
+<div class="overlay" id="overlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  
+  <!-- COLLEGE LOGO / NAME -->
+  <div class="sidebar-brand">
+    <h2 class="logo">Vetri Digital College</h2>
+  </div>
+  <div class="sidebar-header">
+    <div class="profile-circle">H</div>
+    <div>
+      <h3 id="username">Haripriya</h3>
+      <small>Student</small>
+    </div>
+  </div>
+
+  <ul class="menu">
+    <li onclick="openProfile()">
+      <span>👤</span> Profile
+    </li>
+    <li onclick="window.location.href='my-purchases.html'">
+      <span>🛒</span> My Purchase
+    </li>
+    <li  onclick="window.location.href='setting.html'">
+      <span>⚙️</span> Settings
+    </li>
+  </ul>
+</aside>
+
+        <a href="index.html"><img src="images/logo icon.png" class="logo" alt="Vetri Digital College"></a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="What do want to learn?"/>
+
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="nav-right"  id="user-area">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup">SignUp</a>
+    </div>
+</header>
+
+<!-- ===== HERO SECTION ===== -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>
+            Your Journey to Knowledge <br>
+            Starts Here – <span>Explore,</span><br>
+            <span>Enroll, Excel!</span>
+        </h1>
+
+      <button class="btn-enroll" onclick="window.location.href='signup.html'">
+  Enroll Now
+</button>
+    </div>
+
+    <div class="hero-image">
+        <div class="circle outer"></div>
+        <div class="circle inner"></div>
+        <img src="images/hero image.png" alt="Student">
+    </div>
+</section>
+<!--profile section sidebar-->
+<section id="profileSection" class="profile-section" style="display: none;">
+  <h2>User Profile</h2>
+
+  <div class="profile-card">
+    <div class="profile-avatar">H</div>
+
+    <div class="profile-info">
+      <p><strong>Name:</strong> Haripriya</p>
+      <p><strong>Email:</strong> haripriya@gmail.com</p>
+      <p><strong>Role:</strong> Student</p>
+    </div>
+  </div>
+
+  <div class="courses-card">
+    <h3>Enrolled Courses</h3>
+    <ul>
+      <li>Python Full Stack</li>
+      <li>UI / UX Designing</li>
+      <li>Data Science</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== EXPLORE SECTION ===== -->
+<section class="explore">
+    <h2>Explore Yourself All Over The World</h2>
+
+    <div class="explore-cards">
+
+        <div class="card">
+            <span class="count">01</span>
+            <div class="icon-circle">
+                <img src="images/explore icon.png" alt="">
+            </div>
+            <h3>80+ Online Courses</h3>
+            <p>
+                Unlock your future with 80+ online courses tailored for
+                digital education. Learn, grow, and excel from anywhere!
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="count">02</span>
+            <div class="icon-circle">
+                <img src="images/explore icon.png" alt="">
+            </div>
+            <h3>Top Instructors</h3>
+            <p>
+                Learn from the best! Our digital education courses are led
+                by top instructors to ensure your success.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="count">03</span>
+            <div class="icon-circle">
+                <img src="images/explore icon.png" alt="">
+            </div>
+            <h3>Online Certificates</h3>
+            <p>
+                Earn industry-recognized digital education certificates
+                that showcase your skills and boost your career prospects.
+            </p>
+        </div>
+
+        <div class="card">
+            <span class="count">04</span>
+            <div class="icon-circle">
+                <img src="images/explore icon.png" alt="">
+            </div>
+            <h3>50+ Members</h3>
+            <p>
+                Join our thriving community of 50+ members and elevate
+                your skills with our digital education platform.
+            </p>
+        </div>
+
+    </div>
+</section>
+<!-- ===== ABOUT PLATFORM SECTION ===== -->
+<section class="about">
+    <div class="about-container">
+
+        <!-- Left Image -->
+        <div class="about-image">
+            <img src="images/2f28e2d8af1263e0584d0f6d2422691f365bab2e.jpg" alt="About Vetri Digital College">
+        </div>
+
+        <!-- Right Content -->
+        <div class="about-content">
+            <h4>About Our Platform</h4>
+
+            <h2>
+                We are innovative educational<br>
+                institution to the creation of the student
+            </h2>
+
+            <p>
+                Our team consists of certified IT professionals with expertise in
+                network security, cloud computing, software development, and
+                technical support. With decades of combined experience, we
+                provide strategic IT guidance and technical support tailored to
+                your business needs.
+            </p>
+
+            <button class="about-btn">Browse All Courses</button>
+        </div>
+
+    </div>
+</section>
+<!-- ===== Browse Our Courses Section ===== -->
+<section class="courses-section">
+
+  <h2 class="section-title">Browse Our Courses</h2>
+
+  <!-- Filters -->
+  <div class="course-filters">
+    <button class="filter-btn active" data-filter="all">All Courses</button>
+    <button class="filter-btn" data-filter="design">Design</button>
+    <button class="filter-btn" data-filter="development">Development</button>
+    <button class="filter-btn" data-filter="framework">Frame Work</button>
+    <button class="filter-btn" data-filter="business">Business</button>
+  </div>
+
+  <!-- Course Grid -->
+  <div class="course-grid">
+
+    <!-- DESIGN -->
+    <div class="course-card" data-category="design" onclick="openCourse('uiux-design')">
+      <img src="images/ui ux design.jpg" alt="">
+      <p>UI UX Designing</p>
+    </div>
+
+    <!-- DEVELOPMENT -->
+    <div class="course-card" data-category="development"  onclick="openCourse('python-fullstack')">
+      <img src="images/python fullstack.webp" alt="">
+      <p>Python Fullstack</p>
+    </div>
+     
+     <div class="course-card" data-category="development" onclick="openCourse('java-fullstack')">
+      <img src="images/Java-Full-Stack.png" alt="">
+      <p>Java Fullstack</p>
+    </div> 
+
+    <div class="course-card" data-category="development" onclick="openCourse('mobile-app-development')">
+      <img src="images/mobile app.png" alt="">
+      <p>Mobile App Development</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('software-testing')">
+      <img src="images/software testing.png" alt="">
+      <p>Software Testing</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('mern-stack')">
+      <img src="images/mern stack.png" alt="">
+      <p>MERN Stack Developer</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('data-science')">
+      <img src="images/data science.jpg" alt="">
+      <p>Data Science</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('java-backend')">
+      <img src="images/java backend.png" alt="">
+      <p>Java Backend</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('frontend-developer')">
+      <img src="images/front end developer.avif" alt="">
+      <p>Front-End Developer</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('python-backend')">
+      <img src="images/python backend.jpg" alt="">
+      <p>Python Backend</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('aws')">
+      <img src="images/aws.png" alt="">
+      <p>AWS</p>
+    </div>
+
+    <div class="course-card" data-category="development" onclick="openCourse('nodejs-backend')">
+      <img src="images/backend-development.png" alt="">
+      <p>Backend Developer Node JS</p>
+    </div>
+
+    <!-- FRAMEWORK -->
+    <div class="course-card" data-category="framework" onclick="openCourse('digital-marketing')">
+      <img src="images/digital marketing.png!w700wp" alt="">
+      <p>Digital Marketing</p>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="course-card" data-category="business" onclick="openCourse('data-analytics')">
+      <img src="images/data analytics.png" alt="">
+      <p>Data Analytics</p>
+    </div>
+
+    <div class="course-card" data-category="business" onclick="openCourse('business-analytics')">
+      <img src="images/business analytics.png" alt="">
+      <p>Business Analytics</p>
+    </div>
+
+  </div>
+</section>
+<section class="join-section">
+
+  <div class="join-container">
+
+    <!-- Image Side -->
+    <div class="join-image">
+      <img src="images/aebfcf241bf5031a59a30d482b6fcaa3d54ade6c.png" alt="Students Learning">
+      <span class="dot green"></span>
+      <span class="dot purple"></span>
+      <span class="dot red"></span>
+      <span class="star">★</span>
+    </div>
+
+    <!-- Content Side -->
+    <div class="join-content">
+      <h2>
+        Join <span>World's largest</span> learning<br>
+        platform today
+      </h2>
+      <p>Start learning by registering for free</p>
+      <button onclick="goToSignup()">Sign up for Free</button>
+    </div>
+
+  </div>
+
+</section>
+<section class="instructor-section">
+
+  <h2>Our Best <span>Instructor</span></h2>
+
+  <div class="slider-wrapper">
+
+    <!-- Left Arrow -->
+    <button class="arrow left" onclick="prevSlide()">&#10094;</button>
+
+    <!-- Cards -->
+    <div class="slider" id="slider">
+      <div class="card">
+        <img src="images/11b510312cc4163e7ee8c0d811a9f4accb2143c1.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+
+      <div class="card">
+        <img src="images/5cc4d07cc5c13be7be75cd3c5aaf9025ed180bf4.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+
+      <div class="card">
+        <img src="images/28e58c88e0aa7af4f5468d97c941d1dc55e6588b.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+
+      <div class="card">
+        <img src="images/f927946b08d4ec911ab5e13a58bb7893996d26ad.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+
+      <div class="card">
+        <img src="images/06f94aa9dc854a370f71bf1ebb26ed778dcf8302.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+
+      <div class="card">
+        <img src="images/06f94aa9dc854a370f71bf1ebb26ed778dcf8302.jpg">
+        <h4>Jacob Jones</h4>
+        <p>UI-UX Design Expert</p>
+      </div>
+    </div>
+
+    <!-- Right Arrow -->
+    <button class="arrow right" onclick="nextSlide()">&#10095;</button>
+  </div>
+
+  <!-- Dots -->
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+</section>
+
+<section class="why-choose">
+  <h2>Why Choose Us?</h2>
+  <p class="subtitle">
+    Get instant Mentorship and a supportive<br>
+    learning community.
+  </p>
+
+  <div class="features-box">
+    <div class="feature-item">
+      <span class="check">✔</span>
+      <span>Flexible Learning Options</span>
+    </div>
+
+    <div class="feature-item">
+      <span class="check">✔</span>
+      <span>Premium Quality Courses</span>
+    </div>
+
+    <div class="feature-item">
+      <span class="check">✔</span>
+      <span>Career-Focused Programs</span>
+    </div>
+
+    <div class="feature-item">
+      <span class="check">✔</span>
+      <span>Personalized Mentorship</span>
+    </div>
+  </div>
+</section>
+<section class="certificate-section">
+
+  <h2>VTS Certificate</h2>
+
+  <p class="certificate-subtitle">
+    Complete the course with projects, and request your<br>
+    course completion certificate
+  </p>
+
+  <div class="certificate-image">
+    <img src="images/b19a73ee0c485af1fa92a0982355613bfa530122.jpg" alt="VTS Certificate">
+  </div>
+
+</section>
+
+<section class="testimonials-section">
+
+  <div class="testimonials-header">
+    <span class="line"></span>
+    <h3>Testimonials</h3>
+    <span class="line"></span>
+  </div>
+
+  <h2 class="subtitle">what our students are saying</h2>
+
+  <div class="testimonials-bg">
+
+    <!-- Left Arrow -->
+    <button class="arrow left">&#10094;</button>
+
+    <!-- Cards -->
+    <div class="testimonials-cards">
+
+      <div class="testimonial-card">
+        <div class="profile">
+          <img src="images/06f94aa9dc854a370f71bf1ebb26ed778dcf8302.jpg">
+          <div>
+            <h4>Abinaya</h4>
+            <p>UI-UX Designer</p>
+          </div>
+          <span class="quote">❝</span>
+        </div>
+        <p class="text">
+          Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra.
+          Nam sed imperdiet turpis. In hac habitasse platea dictumst.
+          Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.
+        </p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="profile">
+          <img src="images/a11b5a81a0d2c0113c10cb463af19570e4a1161f.jpg">
+          <div>
+            <h4>Sumaya</h4>
+            <p>UI-UX Designer</p>
+          </div>
+          <span class="quote">❝</span>
+        </div>
+        <p class="text">
+          Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra.
+          Nam sed imperdiet turpis. In hac habitasse platea dictumst.
+          Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.
+        </p>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="profile">
+          <img src="images/0b5ea0d3f87b429e4b28b0f3db7dc82aaf1da4cd.jpg">
+          <div>
+            <h4>Mari</h4>
+            <p>UI-UX Designer</p>
+          </div>
+          <span class="quote">❝</span>
+        </div>
+        <p class="text">
+          Ut pharetra ipsum nec leo blandit, sit amet tincidunt eros pharetra.
+          Nam sed imperdiet turpis. In hac habitasse platea dictumst.
+          Praesent nulla massa, hendrerit vestibulum gravida in, feugiat auctor felis.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Right Arrow -->
+    <button class="arrow right">&#10095;</button>
+
+  </div>
+
+</section>
+<section class="faq-section">
+
+  <h2 class="faq-title">Frequently asked questions</h2>
+
+  <div class="faq-container">
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What courses does Vetri Digital College offer?
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>We offer industry-focused courses in Web Development, UI/UX Design,
+        Data Science, Digital Marketing, and more.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Is there an eligibility requirement to enroll in a course?
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>No specific eligibility is required. Anyone interested in learning
+        can enroll.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Are your courses suitable for beginners?
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, our courses are designed for both beginners and professionals.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        What is the fee structure for the courses?
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>The fee varies depending on the course. Please contact us for details.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-question">
+        Will I receive a certificate after completing the course?
+        <span class="arrow">&#9662;</span>
+      </button>
+      <div class="faq-answer">
+        <p>Yes, you will receive an industry-recognized certificate.</p>
+      </div>
+    </div>
+
+  </div>
+
+</section>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+
+<script src="js/script.js"></script>
+<script>
+  function openCourse(courseKey) {
+    window.location.href = "course.html?course=" + courseKey;
+  }
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("searchInput");
+  const courses = document.querySelectorAll(".course-card");
+
+  searchInput.addEventListener("input", function () {
+    const searchValue = searchInput.value.toLowerCase();
+
+    courses.forEach(course => {
+      const courseName = course.innerText.toLowerCase();
+
+      if (courseName.includes(searchValue)) {
+        course.style.display = "block";
+      } else {
+        course.style.display = "none";
+      }
+    });
+  });
+});
+</script>
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+
+/* OPEN */
+menuBtn.addEventListener("click", () => {
+  sidebar.classList.add("active");
+  overlay.classList.add("active");
+});
+
+/* CLOSE */
+overlay.addEventListener("click", () => {
+  sidebar.classList.remove("active");
+  overlay.classList.remove("active");
+});
+</script>
+
+
+</body>
+</html>

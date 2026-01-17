@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AboutUs | Vetri Digital College</title>
+    <style>
+        
+    body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        /* Navbar Container */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 40px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            height: 80px;
+        }
+
+        /* Left Section: Menu and Logo */
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hamburger-menu {
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .hamburger-menu span {
+            display: block;
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            border-radius: 2px;
+        }
+
+        .logo img {
+            height: 65px; /* Adjust based on actual image scale */
+            display: block;
+        }
+
+        /* Center Section: Search Bar */
+        .nav-center {
+            flex-grow: 1;
+            display: flex;
+            justify-content: center;
+            max-width: 600px;
+            margin: 0 30px;
+        }
+
+        .search-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 12px 20px;
+            padding-right: 45px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            color: #666;
+            outline: none;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            cursor: pointer;
+        }
+
+        /* Right Section: Auth Buttons */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .btn-login {
+            color: #28a745;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            padding: 10px 25px;
+            border: 1.5px solid transparent;
+            /* Stylized brackets effect seen in the image */
+            position: relative;
+        }
+
+        .btn-login::before, .btn-login::after {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 100%;
+            border-color: #28a745;
+            border-style: solid;
+            top: 0;
+            opacity: 0.4;
+        }
+
+        .btn-login::before {
+            left: 0;
+            border-width: 1px 0 1px 1px;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .btn-login::after {
+            right: 0;
+            border-width: 1px 1px 1px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .btn-signup {
+            background-color: #21b014;
+            color: white;
+            text-decoration: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 18px;
+            transition: background-color 0.2s;
+        }
+
+        .btn-signup:hover {
+            background-color: #1a8e10;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Hero Container - Reduced height and specific green */
+        .hero-section {
+            background-color: #72cc72; 
+            color: #ffffff;
+            text-align: center;
+            padding-top: 40px; /* Reduced top padding */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            height: 420px; /* Specific reduced height */
+        }
+
+        /* Text Styling */
+        .hero-heading {
+            font-size: 36px; /* Slightly smaller to fit compact height */
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero-subtext {
+            font-size: 18px;
+            max-width: 700px;
+            line-height: 1.3;
+            margin: 0 auto 20px auto;
+            padding: 0 20px;
+        }
+
+        /* Images Row - This brings them closer */
+        .images-row {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            width: 100%;
+            max-width: 1700px; /* Tight width brings people closer together */
+            margin-top: auto;
+        }
+
+        .hero-person {
+            flex: 0 1 auto; /* Allows them to sit naturally side-by-side */
+            margin: 0 -220px; /* Negative side margins bring them closer/overlapping */
+            z-index: 1;
+        }
+
+        /* Center person stands slightly in front */
+        .person-center {
+            z-index: 2;
+        }
+
+        .hero-person img {
+            height: 300px; /* Controlled height for the compact section */
+            width: auto;
+            display: block;
+        }
+
+        /* Container for the entire section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* The white card on the left */
+        .about-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            /* Precise shadow to match the floating look in the image */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 
+                        0 1px 8px rgba(0, 0, 0, 0.05);
+            max-width: 550px;
+        }
+
+        .about-card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: #000000;
+        }
+
+        .about-card .intro-text {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            line-height: 1.4;
+            color: #000000;
+        }
+
+        .about-card .main-description {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333333;
+            margin: 0;
+        }
+
+        /* Illustration on the right */
+        .about-illustration {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .about-illustration img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            /* Use the illustration provided in your assets */
+        }
+
+        /* Responsive adjustments for smaller screens */
+        @media (max-width: 992px) {
+            .about-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            
+            .about-card {
+                max-width: 100%;
+            }
+        }
+        /* Container for the section */
+        .who-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 40px;
+            gap: 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Illustration on the left */
+        .who-illustration {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .who-illustration img {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+        }
+
+        /* The white card on the right */
+        .who-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 45px;
+            border-radius: 15px;
+            /* Elevation shadow to match the screenshot */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 
+                        0 2px 10px rgba(0, 0, 0, 0.04);
+            max-width: 550px;
+        }
+
+        .who-card h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #000000;
+        }
+
+        .who-card p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #000000;
+            margin: 0;
+            /* Matches the clean, modern spacing of the image */
+        }
+
+        /* Responsive stack for tablets/phones */
+        @media (max-width: 992px) {
+            .who-container {
+                flex-direction: column-reverse; /* Keeps image on top for mobile */
+                text-align: center;
+                padding: 40px 20px;
+            }
+            
+            .who-card {
+                max-width: 100%;
+            }
+        }
+
+        /* Main Container */
+        .vision-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 40px;
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Left Card Styling */
+        .vision-card {
+            flex: 1;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 12px;
+            /* Precise elevation shadow as seen in the image */
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1), 
+                        0 1px 8px rgba(0, 0, 0, 0.05);
+            max-width: 550px;
+        }
+
+        .vision-card h2 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 25px;
+            color: #000000;
+        }
+
+        .vision-card p {
+            font-size: 18px;
+            line-height: 1.5;
+            color: #000000;
+            margin: 0;
+        }
+
+        /* Right Illustration Styling */
+        .vision-illustration {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .vision-illustration img {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+        }
+
+        /* Mobile Responsive View */
+        @media (max-width: 992px) {
+            .vision-container {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+            
+            .vision-card {
+                max-width: 100%;
+            }
+        }
+
+        .footer {
+  background: #cfeec6;
+  font-family: "Poppins", sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 50px 20px;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1.5fr;
+  gap: 40px;
+}
+
+/* Logo */
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  width: 65px;
+}
+
+.footer-logo p {
+  font-size: 18px;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Columns */
+.footer-column h4 {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.footer-column a {
+  font-size: 14px;
+  display: block;
+  margin-bottom: 10px;
+  color: black;
+  text-decoration: none;
+}
+
+/* Address */
+.footer-address p {
+  font-size: 14px;
+  color: black;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Icon blend */
+.icon {
+  color: #4caf50;        /* soft green */
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+/* Bottom */
+.footer-bottom {
+  text-align: center;
+  padding: 15px;
+  border-top: 1px solid rgba(0,0,0,0.2);
+  font-size: 13px;
+}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="logo">
+              <a href="index.html"><img src="images/logo icon.png"  alt="Vetri Digital College"></a>
+            </div>
+        </div>
+
+        <div class="nav-center">
+            <div class="search-container">
+                <input type="text" placeholder="What do want to learn?">
+                <div class="search-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="nav-right">
+            <a href="login.html" class="btn-login">Login</a>
+            <a href="signup.html" class="btn-signup">SignUp</a>
+        </div>
+    </nav>
+    <section class="hero-section">
+        <h1 class="hero-heading">About Vetri Digital</h1>
+        <p class="hero-subtext">
+            Welcome to Vetri Digital Courses—empowering learners with skills for today's world. Learn, grow, succeed!
+        </p>
+
+        <div class="images-row">
+            <div class="hero-person">
+                <img src="images/29feb7e267c0a77f71ae499505829d775ac1cad8.png" alt="Team Member Left">
+            </div>
+            <div class="hero-person person-center">
+                <img src="images/db0c29ae1ddf378868c6933067287893554254f6.png" alt="Team Member Center">
+            </div>
+            <div class="hero-person">
+                <img src="images/3bc0fb217a52171c19641bef1e2744c34d827daf.png" alt="Team Member Right">
+            </div>
+        </div>
+    </section>
+
+    <section class="about-container">
+        <div class="about-card">
+            <h2>About Us</h2>
+            <p class="intro-text">
+                Welcome to Vetri Digital Courses, where learning meets innovation!
+            </p>
+            <p class="main-description">
+                At Vetri, we believe that education should be accessible, engaging, and empowering. Our mission is to bridge the gap between aspiring learners and industry-ready skills by offering comprehensive online courses tailored to meet today's digital demands.
+            </p>
+        </div>
+
+        <div class="about-illustration">
+            <img src="images/about1.png" alt="Education illustration with team members">
+        </div>
+    </section>
+    <section class="who-container">
+        <div class="who-illustration">
+            <img src="images/about2.png" alt="Team collaborating illustration">
+        </div>
+
+        <div class="who-card">
+            <h2>Who We Are?</h2>
+            <p>
+                We are a passionate team of educators, industry experts, and technologists driven by a shared vision: to empower learners with the tools they need to succeed in their careers and personal growth. Backed by years of expertise in digital education, we provide a platform that delivers high-quality learning experiences designed for real-world impact.
+            </p>
+        </div>
+    </section>
+    <section class="vision-container">
+        <div class="vision-card">
+            <h2>Our Vision</h2>
+            <p>
+                At Vetri Digital Courses, our vision is to revolutionize online education by providing innovative, accessible, and industry-focused learning experiences. We aim to empower individuals with the skills and knowledge needed to excel in the digital age, bridging the gap between education and real-world application. By focusing on quality and practicality, we strive to inspire growth, unlock potential, and shape a future where learning drives success and innovation.
+            </p>
+        </div>
+
+        <div class="vision-illustration">
+            <img src="images/about3.png" alt="Vision and teamwork illustration">
+        </div>
+    </section>
+    <footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+</body>
+</html>

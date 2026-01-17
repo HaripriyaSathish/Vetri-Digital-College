@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Course Details | Vetri Digital College</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/course.css" />
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+<header class="navbar">
+    <div class="nav-left">
+        <span class="menu">&#9776;</span>
+        <a href="index.html"><img src="images/logo icon.png" class="logo" alt="Vetri Digital College"></a>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="What do want to learn?">
+        <span class="search-icon">🔍</span>
+    </div>
+
+    <div class="nav-right"  id="user-area">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup">SignUp</a>
+    </div>
+</header>
+
+  <!-- COURSE SECTION -->
+ <section class="course-hero" id="courseHero">
+  <div class="course-content">
+
+    <h1 id="courseTitle">UI/UX Designer</h1>
+    
+    <p id="courseDesc"></p>
+
+    <div class="instructor-row">
+      <div class="avatars">
+        <img id="instImg1" src="" alt="Instructor 1">
+        <img id="instImg2" src="" alt="Instructor 2">
+      </div>
+      <p>Instructor: <span id="courseInstructor"></span></p>
+    </div>
+
+    <div class="price-row">
+      <span class="old-price" id="oldPrice"></span>
+      <span class="new-price" id="newPrice"></span>
+    </div>
+
+   <button class="buy-btn" type="button" onclick="buyNow()"  data-course="Python Full Stack Course"
+  data-price="450">Buy Now</button>
+
+   
+  </div>
+</section>
+
+
+  <!-- COURSE FEATURES SECTION -->
+<section class="course-features-section">
+
+  <h2 class="features-title" id="featuresTitle"></h2>
+
+  <div class="features-card">
+
+    <div class="feature-item">
+      <div class="feature-icon">👤</div>
+      <div>
+        <h4>Anyone</h4>
+        <p>Can learn (IT/Non IT)</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">👥</div>
+      <div>
+        <h4>100+</h4>
+        <p>Learners</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">💳</div>
+      <div>
+        <h4>1 Time</h4>
+        <p>Payment</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">⏱</div>
+      <div>
+        <h4>90Hrs</h4>
+        <p>Content Duration</p>
+      </div>
+    </div>
+
+    <div class="feature-item">
+      <div class="feature-icon">🌐</div>
+      <div>
+        <h4>Languages</h4>
+        <p>Tamil, English</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tabs -->
+<div class="course-tabs">
+  <button class="tab-btn active" onclick="showOverview()">Course Overview</button>
+  <button class="tab-btn" onclick="showReviews()">Reviews</button>
+</div>
+
+<!-- Reviews Section -->
+<section id="reviewsSection" class="reviews-section hidden">
+  <h2>Students Reviews:</h2>
+
+  <div class="review-card-wrapper">
+    <button class="nav-btn left">&#10094;</button>
+
+    <div class="review-card">
+      <div class="review-header">
+        <img src="images/8e1ba011766e5cd5417a0ee265f714f7971fd1ec.jpg" alt="Student" class="review-avatar" />
+        <div>
+          <h4>Alexander</h4>
+          <p class="course-name">Python Full Stack</p>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+
+      <p class="review-text">
+        “The Python Full Stack course was amazing! It taught me everything from
+        front-end basics to back-end development with Django and Flask. The
+        hands-on projects were really helpful, and the instructors provided
+        great support. I feel confident applying for full-stack developer roles
+        now, and the certification helped me stand out. Highly recommend it!”
+      </p>
+    </div>
+
+    <button class="nav-btn right">&#10095;</button>
+  </div>
+
+  <div class="dots">
+    <span class="dot active"></span>
+    <span class="dot"></span>
+    <span class="dot"></span>
+  </div>
+
+  <button class="write-review-btn">Write a Review</button>
+</section>
+
+
+</section>
+
+<!-- COURSE DETAILS SECTION -->
+<section class="course-details">
+
+  <!-- Skills -->
+  <h3 class="section-title">Skills you'll gain</h3>
+
+  <div class="skills-tags">
+    <span>HTML5 & CSS3</span>
+    <span>JavaScript</span>
+    <span>React/Angular</span>
+    <span>User Centered Design</span>
+    <span>Python</span>
+    <span>Django/Flask</span>
+    <span>MySQL</span>
+    <span>MongoDB</span>
+    <span>Git/GitHub</span>
+    <span>AWS</span>
+    <span>Debugging</span>
+    <span>Testing</span>
+  </div>
+
+  <!-- Tools -->
+  <h3 class="section-title">Tools You Learn</h3>
+
+  <p class="tools-text">
+    Django, Visual Studio Code, GitHub, MySQL, Angular, Bootstrap, React.
+  </p>
+
+  <!-- Course Description -->
+  <h3 class="section-title">UI/UX Course Details</h3>
+
+  <p class="course-description">
+    Unlock your potential as a Python Full Stack Developer with our expertly designed online course.
+    This program covers everything from front-end technologies like HTML, CSS, JavaScript, and React
+    to back-end development with Python, Django, and Flask. Gain hands-on experience with database
+    management using MySQL and MongoDB, and master tools like Git, Postman, and cloud platforms for
+    deployment. Whether you're a beginner or looking to enhance your skills, this course will help
+    you build dynamic, scalable applications and become a job-ready full-stack developer. Learn from
+    industry experts and earn a certification to boost your career!
+  </p>
+
+</section>
+
+<!-- CERTIFICATION DETAILS -->
+<section class="certification-section">
+  <h3 class="certification-title">Certification Details</h3>
+
+  <p class="certification-text">
+    Upon successfully completing the Python Full Stack Online Course, you will receive an industry-
+    recognized certification that validates your expertise in full-stack development. This certification
+    showcases your proficiency in building dynamic web applications, covering both front-end and
+    back-end development, database management, and deployment. It includes a shareable digital
+    badge that you can add to your LinkedIn profile, resume, and other professional platforms to
+    enhance your career prospects.
+  </p>
+</section>
+<section class="curriculum-section">
+  <div class="curriculum-header">
+    <h3>Course Curriculum</h3>
+    <a href="assets/python_full_stack_brochure.pdf" download class="download-btn">
+      Download Brochure
+    </a>
+  </div>
+
+  <div class="accordion">
+
+    <!-- DAY 01 -->
+    <div class="accordion-item active">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 01
+        <span class="arrow">⌃</span>
+      </div>
+
+      <div class="accordion-content">
+        <p>✔ Introduction to course & roadmap</p>
+
+        <div class="video-wrapper">
+          <video controls>
+            <source src="assets/sample1.mp4" type="video/mp4">
+          </video>
+
+          <video controls>
+            <source src="assets/sample2.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </div>
+
+    <!-- DAYS 02–20 -->
+    <!-- COPY THIS BLOCK & CHANGE DAY NUMBER -->
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 02
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 03
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 04
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 05
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 06
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 07
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 08
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 09
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 10
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 11
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 12
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 13
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 14
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 15
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 16
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+     <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 17
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 18
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 19
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-title" onclick="toggleAccordion(this)">
+        Day 20
+        <span class="arrow">⌄</span>
+      </div>
+
+      <div class="accordion-content locked">
+        <p>This content is available after enrollment.</p>
+        <a href="payment.html" class="buy-now-btn">Buy Now</a>
+      </div>
+    </div>
+   <!-- SHOW MORE BUTTON -->
+<div class="show-more-wrapper">
+  <button class="show-more-btn" onclick="toggleMoreDays()">
+    Show more days <span id="toggleIcon">⌄</span>
+  </button>
+</div>
+
+<!-- HIDDEN DAYS -->
+<div id="moreDays" class="hidden-days">
+  <div class="accordion-item">
+    <div class="accordion-title" onclick="toggleAccordion(this)">
+      Day 21
+      <span class="arrow">⌄</span>
+    </div>
+    <div class="accordion-content locked">
+      <p>This content is available after enrollment.</p>
+      <a href="payment.html" class="buy-now-btn">Buy Now</a>
+    </div>
+  </div>
+
+  <div class="accordion-item">
+    <div class="accordion-title" onclick="toggleAccordion(this)">
+      Day 22
+      <span class="arrow">⌄</span>
+    </div>
+    <div class="accordion-content locked">
+      <p>This content is available after enrollment.</p>
+      <a href="payment.html" class="buy-now-btn">Buy Now</a>
+    </div>
+  </div>
+</div>
+<footer class="footer">
+
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="images/logo icon.png" alt="Vetri Digital College Logo">
+      <p>Vetri Digital<br>College</p>
+    </div>
+
+    <!-- Other Links -->
+    <div class="footer-column">
+      <h4>Other Links</h4>
+      <a href="aboutus.html">About us</a>
+      <a href="#">Contact us</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Terms of use</a>
+    </div>
+
+    <!-- Company -->
+    <div class="footer-column">
+      <h4>Company</h4>
+      <a href="#">Our team</a>
+      <a href="#">Testimonials</a>
+    </div>
+
+    <!-- Address -->
+    <div class="footer-column">
+      <h4>Address</h4>
+
+      <div class="footer-address">
+        <p><span class="icon">✉</span> vetridigitalcollege.com</p>
+        <p><span class="icon">☎</span> 8438164827 / 8438781327</p>
+        <p><span class="icon">📍</span> VTS & VIS, April's Complex,<br>
+           Shanthi Complex, Surandai.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    Copyright © 2025 Vetri digital college | All Rights Reserved
+  </div>
+
+</footer>
+
+<script src="js/course.js"></script>
+<script src="js/course-curriculum.js"></script>
+<script src="js/courses.js"></script>
+<script src="js/course-details.js"></script>
+<script>
+document.querySelectorAll(".buy-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    const courseName = btn.dataset.course;
+    const coursePrice = btn.dataset.price;
+
+    localStorage.setItem("courseName", courseName);
+    localStorage.setItem("coursePrice", coursePrice);
+
+    window.location.href = "payment.html";
+  });
+});
+</script>
+
+
+
+</body>
+</html>
